@@ -63,3 +63,12 @@ A scheduled/manual workflow deploys available data first, then marks refresh
 health as failed if any source failed; a green build alone is not proof of fresh
 data. Run `python -m unittest discover -s tests -p 'test_*.py'` for parser and
 snapshot fallback regression checks.
+
+## Languages
+
+Chinese is the default language (付大为). The header's EN / 中文 control switches
+all site interface text and remembers the choice in local storage. English uses
+Dawei Fu. Existing URLs remain unchanged. Without JavaScript the site is readable
+in Chinese. Article content and model/conference proper names retain their original
+language. Shared bilingual text uses `src/components/T.astro`; dynamic controls
+listen for `languagechange`. Run `npx playwright test` for browser checks.

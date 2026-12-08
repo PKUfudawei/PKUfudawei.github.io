@@ -1,14 +1,16 @@
 ---
+import T from '../components/T.astro';
 import Base from '../layouts/Base.astro';
 import RefreshStatus from '../components/RefreshStatus.astro';
 import { data, date, safeURL } from '../lib/data';
-const groups = [['AI','Artificial intelligence'],['CV','Computer vision'],['NLP','Natural language processing']];
+const groups = [['AI','人工智能','Artificial intelligence'],['CV','计算机视觉','Computer vision'],['NLP','自然语言处理','Natural language processing']];
 ---
-<Base title="AI Conference Deadlines" wide lang="zh-CN"><header class="page-heading"><h1>AI conferences</h1><p>AI、CV、NLP 三大会的投稿时间。统一显示北京时间，截止日期以会议官网为准。</p></header><RefreshStatus source="conferences" updatedAt={data.conferences.updated_at} />
-{groups.map(([key,label]) => <section class="conference-group"><h2>{key}<span>{label}</span></h2><div class="conference-grid">{data.conferences.items.filter(item=>item.group===key).map(item=>{
+<Base title="AI Conference Deadlines" wide lang="zh-CN"><header class="page-heading"><h1><T zh="AI 会议" en="AI conferences" /></h1><p><T zh="AI、CV、NLP 三大会的投稿时间。统一显示北京时间，截止日期以会议官网为准。" en="Submission deadlines for nine AI, CV, and NLP conferences. All times are in Beijing time (UTC+8); confirm deadlines on the official conference websites." /></p></header><RefreshStatus source="conferences" updatedAt={data.conferences.updated_at} />
+{groups.map(([key,zh,en]) => <section class="conference-group"><h2>{key}<span><T zh={zh} en={en} /></span></h2><div class="conference-grid">{data.conferences.items.filter(item=>item.group===key).map(item=>{
  const edition = item.next || item.last; const future = edition && new Date(edition.paper).valueOf() > Date.now();
- return <article class="conference-card"><h3><a href={safeURL(edition?.url || item.source)}>{item.name} <span>{edition?.year}</span></a></h3>{edition ? <><div><span class="deadline-label">全文截止 · 北京时间</span><time class="deadline" datetime={edition.paper}>{date(edition.paper)}</time></div>{edition.abstract && <p class="note">摘要截止<br />{date(edition.abstract)}</p>}<p class="status" data-deadline={edition.paper}>{future ? `约 ${Math.ceil((new Date(edition.paper).valueOf()-Date.now())/86400000)} 天后截止` : '已过期 · 下一届时间待公布'}</p><p class="note">原始时区 {edition.timezone}</p></> : <p class="note">下一届截稿时间待公布</p>}<a class="source" href={safeURL(item.source)}>数据来源 ↗</a></article>;
+ return <article class="conference-card"><h3><a href={safeURL(edition?.url || item.source)}>{item.name} <span>{edition?.year}</span></a></h3>{edition ? <><div><span class="deadline-label"><T zh="全文截止 · 北京时间" en="Paper deadline · UTC+8" /></span><time class="deadline" datetime={edition.paper}>{date(edition.paper)}</time></div>{edition.abstract && <p class="note"><T zh="摘要截止" en="Abstract deadline" /><br />{date(edition.abstract)}</p>}<p class="status" data-deadline={edition.paper}>{future ? `约 ${Math.ceil((new Date(edition.paper).valueOf()-Date.now())/86400000)} 天后截止` : '已过期 · 下一届时间待公布'}</p><p class="note"><T zh="原始时区" en="Original time zone" /> {edition.timezone}</p></> : <p class="note"><T zh="下一届截稿时间待公布" en="Next deadline to be announced" /></p>}<a class="source" href={safeURL(item.source)}><T zh="数据来源 ↗" en="Source ↗" /></a></article>;
 })}</div></section>)}
 <script>
-const update = () => document.querySelectorAll<HTMLElement>('[data-deadline]').forEach(el=>{const remaining = new Date(el.dataset.deadline!).valueOf()-Date.now(); el.textContent=remaining>0?`约 ${Math.ceil(remaining/86400000)} 天后截止`:'已过期 · 下一届时间待公布';});update();setInterval(update,60000);
+import {translate} from '../lib/language';
+const update = () => document.querySelectorAll<HTMLElement>('[data-deadline]').forEach(el=>{const remaining = new Date(el.dataset.deadline!).valueOf()-Date.now(); el.textContent=remaining>0?translate(`约 ${Math.ceil(remaining/86400000)} 天后截止`,`Due in about ${Math.ceil(remaining/86400000)} days`):translate('已过期 · 下一届时间待公布','Closed · next deadline to be announced');});update();setInterval(update,60000);document.addEventListener('languagechange',update);
 </script></Base>

@@ -1,33 +1,47 @@
 ---
+import T from '../components/T.astro';
 import Base from '../layouts/Base.astro';
 import RefreshStatus from '../components/RefreshStatus.astro';
 import { data, boards, safeURL } from '../lib/data';
 const descriptions = {
   artificial_analysis: {
     type: '客观评测为主',
+    typeEn: 'Primarily objective',
     intro: '汇总多项标准化测试，衡量模型在推理、知识、数学与编程等方面的综合能力。',
     metric: '智能指数（Intelligence Index）',
     score: '智能指数',
+    scoreEn: 'Intelligence Index',
+    metricEn: 'Intelligence Index',
+    introEn: 'Combines standardized tests to assess reasoning, knowledge, mathematics, and coding ability.',
   },
   arena: {
     type: '主观偏好评测',
+    typeEn: 'Human preference',
     intro: '通过用户对匿名模型回答的两两投票，反映真实使用中的综合偏好。',
     metric: 'Arena 评分（基于用户偏好投票）',
     score: 'Arena 评分',
+    scoreEn: 'Arena score',
+    metricEn: 'Arena score (based on human preference votes)',
+    introEn: 'Uses head-to-head votes on anonymous model responses to measure user preference in real-world use.',
   },
   livebench: {
     type: '客观评测为主',
+    typeEn: 'Primarily objective',
     intro: '以可验证结果和自动评分为主，评估推理、编程与复杂任务能力，涵盖浏览器操作、研究、数据分析和设计。',
     metric: '综合得分（按官方类别权重计算）',
     score: '综合得分',
+    scoreEn: 'Overall score',
+    metricEn: 'Overall score (official category weights)',
+    introEn: 'Primarily uses verifiable outcomes and automated scoring to assess reasoning, coding, and complex tasks, including browser use, research, data analysis, and design.',
   },
 };
 ---
-<Base title="LLM Evaluations" wide lang="zh-CN"><header class="page-heading"><h1>LLM evaluations</h1><p>三个评测视角，一处查看。不同榜单采用不同指标，分数不宜跨榜单比较。</p></header>
-<div class="board-tabs" role="tablist" aria-label="LLM 榜单">{boards.map(([key,title],index)=><button class="board-tab" role="tab" id={`tab-${key}`} aria-controls={`panel-${key}`} aria-selected={index===0 ? 'true':'false'} tabindex={index===0?0:-1}>{title}</button>)}</div>
-{boards.map(([key,title],index)=>{const board=data[key];const description=descriptions[key];return <section class="board-panel" id={`panel-${key}`} role="tabpanel" aria-labelledby={`tab-${key}`} hidden={index!==0} tabindex="0"><div class="board-heading"><div class="board-title"><h2>{title}</h2><span class="evaluation-type">{description.type}</span></div><a class="note board-source" href={safeURL(board.url)}>原榜单 ↗</a></div><p class="board-intro">{description.intro}</p><RefreshStatus source={key} updatedAt={board.updated_at} version={board.source_date} metric={description.metric} /><div class="board-controls" hidden><label><input type="checkbox" class="company-filter" />每家公司仅显示最强模型</label><label>每页显示 <select class="page-size" aria-label={`${title} 每页显示条数`}>{[10,25,50,100].map(n=><option value={n}>{n}</option>)}<option value="all">全部</option></select> 条</label></div><div class="table-scroll"><table><caption class="sr-only">{title} · {description.metric}</caption><thead><tr><th scope="col">原始排名</th><th scope="col">模型</th><th scope="col">公司 / 机构</th><th scope="col">{description.score}</th></tr></thead><tbody>{board.items.map(row=><tr data-company={row.company} data-score={row.score}><td>{row.rank}</td><td><a href={safeURL(row.url)}>{row.name}</a></td><td>{row.company || '—'}</td><td>{row.score}</td></tr>)}</tbody></table></div><div class="board-bottom" hidden><p class="note row-count" aria-live="polite"></p><nav class="pager" aria-label={`${title} 翻页`}><button class="previous">上一页</button><span class="page-status" aria-live="polite"></span><button class="next">下一页</button></nav></div></section>})}
-<noscript><style>.board-panel[hidden]{display:block!important}.board-panel{margin-top:3rem}.board-tabs{display:none}</style><p class="note">启用 JavaScript 可使用榜单切换、筛选和分页。</p></noscript>
+<Base title="LLM Evaluations" wide lang="zh-CN"><header class="page-heading"><h1><T zh="大模型评测" en="LLM evaluations" /></h1><p><T zh="三个评测视角，一处查看。不同榜单采用不同指标，分数不宜跨榜单比较。" en="Three perspectives on model performance. Each leaderboard uses different metrics; scores are not comparable across boards." /></p></header>
+<div class="board-tabs" role="tablist" aria-label="大模型榜单" data-zh-aria-label="大模型榜单" data-en-aria-label="LLM leaderboards">{boards.map(([key,title],index)=><button class="board-tab" role="tab" id={`tab-${key}`} aria-controls={`panel-${key}`} aria-selected={index===0 ? 'true':'false'} tabindex={index===0?0:-1}>{title}</button>)}</div>
+{boards.map(([key,title],index)=>{const board=data[key];const description=descriptions[key];return <section class="board-panel" id={`panel-${key}`} role="tabpanel" aria-labelledby={`tab-${key}`} hidden={index!==0} tabindex="0"><div class="board-heading"><div class="board-title"><h2>{title}</h2><span class="evaluation-type"><T zh={description.type} en={description.typeEn} /></span></div><a class="note board-source" href={safeURL(board.url)}><T zh="原榜单 ↗" en="Original leaderboard ↗" /></a></div><p class="board-intro"><T zh={description.intro} en={description.introEn} /></p><RefreshStatus source={key} updatedAt={board.updated_at} version={board.source_date} metric={description.metric} metricEn={description.metricEn} /><div class="board-controls" hidden><label><input type="checkbox" class="company-filter" /><T zh="每家公司仅显示最强模型" en="Best model per organization" /></label><label><T zh="每页显示" en="Rows per page" /> <select class="page-size" aria-label={`${title} 每页显示条数`} data-zh-aria-label={`${title} 每页显示条数`} data-en-aria-label={`${title} rows per page`}>{[10,25,50,100].map(n=><option value={n}>{n}</option>)}<option value="all" data-zh="全部" data-en="All">全部</option></select><T zh="条" en="" /></label></div><div class="table-scroll"><table><caption class="sr-only">{title} · <T zh={description.metric} en={description.metricEn} /></caption><thead><tr><th scope="col"><T zh="原始排名" en="Rank" /></th><th scope="col"><T zh="模型" en="Model" /></th><th scope="col"><T zh="公司 / 机构" en="Organization" /></th><th scope="col"><T zh={description.score} en={description.scoreEn} /></th></tr></thead><tbody>{board.items.map(row=><tr data-company={row.company} data-score={row.score}><td>{row.rank}</td><td><a href={safeURL(row.url)}>{row.name}</a></td><td>{row.company || '—'}</td><td>{row.score}</td></tr>)}</tbody></table></div><div class="board-bottom" hidden><p class="note row-count" aria-live="polite"></p><nav class="pager" aria-label={`${title} 翻页`} data-zh-aria-label={`${title} 翻页`} data-en-aria-label={`${title} pagination`}><button class="previous"><T zh="上一页" en="Previous" /></button><span class="page-status" aria-live="polite"></span><button class="next"><T zh="下一页" en="Next" /></button></nav></div></section>})}
+<noscript><style>.board-panel[hidden]{display:block!important}.board-panel{margin-top:3rem}.board-tabs{display:none}</style><p class="note"><T zh="启用 JavaScript 可使用榜单切换、筛选和分页。" en="Enable JavaScript for tabs, filtering, and pagination." /></p></noscript>
 <script>
+import {translate} from '../lib/language';
 const tabs=Array.from(document.querySelectorAll<HTMLButtonElement>('[role=tab]'));
 const panels=Array.from(document.querySelectorAll<HTMLElement>('.board-panel'));
 function activate(index:number,focus=false){tabs.forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1;panels[i].hidden=i!==index;});if(focus)tabs[index].focus();}
@@ -45,10 +59,12 @@ panels.forEach(panel=>{
   const filtered=filter.checked?rows.filter(row=>best.get(row.dataset.company?.trim().toLowerCase() || '')===row):rows;
   const count=size.value==='all'?Math.max(filtered.length,1):Number(size.value);const pages=Math.max(1,Math.ceil(filtered.length/count));page=Math.min(page,pages-1);
   const visible=new Set(filtered.slice(page*count,(page+1)*count));rows.forEach(row=>row.hidden=!visible.has(row));
-  panel.querySelector('.row-count')!.textContent=`显示 ${filtered.length?page*count+1:0}–${Math.min((page+1)*count,filtered.length)} / ${filtered.length} 条${filter.checked?' · 未标注公司的模型已隐藏':''}`;
+  const start=filtered.length?page*count+1:0;
+  const end=Math.min((page+1)*count,filtered.length);
+  panel.querySelector('.row-count')!.textContent=translate(`显示 ${start}–${end} / ${filtered.length} 条${filter.checked?' · 未标注公司的模型已隐藏':''}`,`Showing ${start}–${end} of ${filtered.length}${filter.checked?' · Models without an organization are hidden':''}`);
   panel.querySelector('.page-status')!.textContent=`${page+1} / ${pages}`;previous.disabled=page===0;next.disabled=page===pages-1;
  }
  filter.addEventListener('change',()=>{page=0;render();});size.addEventListener('change',()=>{page=0;render();});previous.addEventListener('click',()=>{page--;render();});next.addEventListener('click',()=>{page++;render();});
- panel.querySelector<HTMLElement>('.board-controls')!.hidden=false;panel.querySelector<HTMLElement>('.board-bottom')!.hidden=false;render();
+ panel.querySelector<HTMLElement>('.board-controls')!.hidden=false;panel.querySelector<HTMLElement>('.board-bottom')!.hidden=false;render();document.addEventListener('languagechange',render);
 });
 </script></Base>

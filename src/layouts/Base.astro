@@ -1,36 +1,64 @@
 ---
 import '../styles/global.css';
+import T from '../components/T.astro';
 import '@fontsource/source-serif-4/latin-400.css';
 import '@fontsource/source-serif-4/latin-600.css';
 import '@fontsource/source-sans-3/latin-400.css';
 import '@fontsource/source-sans-3/latin-600.css';
 interface Props { title?: string; description?: string; wide?: boolean; lang?: string }
-const { title, description = 'Dawei Fu’s personal website. Writing, AI conference deadlines, and LLM leaderboards.', wide = false, lang = 'en' } = Astro.props;
-const fullTitle = title ? `${title} · Dawei Fu` : 'Dawei Fu';
+const { title, description, wide = false } = Astro.props;
+const titles: Record<string,string> = {Blog:'博客', 'AI Conference Deadlines':'AI 会议', 'LLM Evaluations':'大模型评测', 'Page not found':'页面未找到'};
+const fullTitle = title ? `${titles[title] || title} · 付大为` : '付大为';
+const englishTitle = title ? `${title} · Dawei Fu` : 'Dawei Fu';
+const chineseDescription=description || '付大为的个人网站：博客、AI 会议截稿日期与大模型评测。';
+const englishDescription=description || 'Dawei Fu’s personal website: blog, AI conference deadlines, and LLM evaluations.';
 const path = Astro.url.pathname;
-const nav = [['/', 'Home'], ['/blog/', 'Blog'], ['/ai-conference-due/', 'AI Conferences'], ['/llm-evaluation/', 'LLM Evaluations']];
+const nav = [['/', '首页', 'Home'], ['/blog/', '博客', 'Blog'], ['/ai-conference-due/', 'AI 会议', 'AI Conferences'], ['/llm-evaluation/', '大模型评测', 'LLM Evaluations']];
 ---
 <!doctype html>
-<html lang={lang}>
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{fullTitle}</title><meta name="description" content={description} /><meta name="author" content="Dawei Fu" />
+  <title data-zh={fullTitle} data-en={englishTitle}>{fullTitle}</title><meta name="description" content={chineseDescription} data-zh-content={chineseDescription} data-en-content={englishDescription} /><meta name="author" content="付大为" data-zh-content="付大为" data-en-content="Dawei Fu" />
   <link rel="canonical" href={new URL(path, Astro.site)} /><link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" /><link rel="alternate" type="application/rss+xml" title="Dawei Fu" href="/index.xml" />
-  <meta property="og:title" content={fullTitle} /><meta property="og:description" content={description} /><meta property="og:type" content="website" /><meta property="og:url" content={new URL(path, Astro.site)} /><meta name="twitter:card" content="summary" />
+  <meta property="og:title" content={fullTitle} data-zh-content={fullTitle} data-en-content={englishTitle} /><meta property="og:description" content={chineseDescription} data-zh-content={chineseDescription} data-en-content={englishDescription} /><meta property="og:type" content="website" /><meta property="og:url" content={new URL(path, Astro.site)} /><meta name="twitter:card" content="summary" />
   <script is:inline>
+    try { document.documentElement.lang = localStorage.getItem('language') === 'en' ? 'en' : 'zh-CN'; } catch {}
     try { const saved = localStorage.getItem('theme'); document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch {}
   </script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-header"><a class="brand" href="/">Dawei Fu</a>
-  <nav aria-label="Main navigation">{nav.map(([url,label]) => <a href={url} aria-current={(url === '/' ? path === '/' : path.startsWith(url)) ? 'page' : undefined}>{label}</a>)}</nav>
-  <button class="theme-toggle" aria-label="Switch color theme" title="Switch color theme"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button>
+<a class="skip" href="#main"><T zh="跳到正文" en="Skip to content" /></a>
+<header class="site-header"><a class="brand" href="/"><T zh="付大为" en="Dawei Fu" /></a>
+  <nav aria-label="主导航" data-zh-aria-label="主导航" data-en-aria-label="Main navigation">{nav.map(([url,zh,en]) => <a href={url} aria-current={(url === '/' ? path === '/' : path.startsWith(url)) ? 'page' : undefined}><T zh={zh} en={en} /></a>)}</nav>
+  <button class="language-toggle" aria-label="Switch to English" hidden><T zh="EN" en="中文" /></button>
+  <button class="theme-toggle" aria-label="切换明暗主题" title="切换明暗主题" data-zh-aria-label="切换明暗主题" data-en-aria-label="Switch color theme" data-zh-title="切换明暗主题" data-en-title="Switch color theme"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button>
 </header>
 <main id="main" class:list={['container', { wide }]}><slot /></main>
-<footer class="site-footer"><span>© {new Date().getFullYear()} Dawei Fu</span><span>Go with vibe!</span></footer>
+<footer class="site-footer"><span>© {new Date().getFullYear()} <T zh="付大为" en="Dawei Fu" /></span><span><T zh="随心而行" en="Go with vibe!" /></span></footer>
 <script>
+  const languageButton=document.querySelector<HTMLButtonElement>('.language-toggle')!;
+  const applyLanguage=()=>{
+    const english=document.documentElement.lang==='en';
+    const prefix=english?'en':'zh';
+    const title=document.querySelector('title')!;
+    document.title=title.getAttribute(`data-${prefix}`)!;
+    for(const attribute of ['aria-label','title','content']){
+      document.querySelectorAll(`[data-${prefix}-${attribute}]`).forEach(el=>el.setAttribute(attribute,el.getAttribute(`data-${prefix}-${attribute}`)!));
+    }
+    document.querySelectorAll<HTMLOptionElement>('option[data-zh]').forEach(option=>{option.textContent=option.getAttribute(`data-${prefix}`);});
+    languageButton.setAttribute('aria-label',english?'切换到中文':'Switch to English');
+    languageButton.title=english?'切换到中文':'Switch to English';
+    document.dispatchEvent(new Event('languagechange'));
+  };
+  languageButton.hidden=false;
+  languageButton.addEventListener('click',()=>{
+    document.documentElement.lang=document.documentElement.lang==='en'?'zh-CN':'en';
+    try{localStorage.setItem('language',document.documentElement.lang);}catch{}
+    applyLanguage();
+  });
+  applyLanguage();
   const button = document.querySelector<HTMLButtonElement>('.theme-toggle');
   button?.addEventListener('click', () => { const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = next; try { localStorage.setItem('theme', next); } catch {} });
 </script>

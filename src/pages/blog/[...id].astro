@@ -1,8 +1,9 @@
 ---
+import T from '../../components/T.astro';
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import 'katex/dist/katex.min.css';
 export async function getStaticPaths(){return (await getCollection('posts',({data})=>!data.draft)).map(post=>({params:{id:post.id},props:{post}}));}
 const {post}=Astro.props;const {Content,headings}=await render(post);
 ---
-<Base title={post.data.title} description={post.data.description}><article class="prose"><header class="page-heading"><p class="eyebrow">Blog · {post.data.date.toISOString().slice(0,10)}</p><h1>{post.data.title}</h1><p>{post.data.description}</p></header>{headings.length>0 && <nav class="toc" aria-label="Table of contents"><strong>On this page</strong><ul>{headings.filter(h=>h.depth===2).map(h=><li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></nav>}<Content /><p><a href="/blog/">← All posts</a></p></article></Base>
+<Base title={post.data.title} description={post.data.description}><article class="prose"><header class="page-heading"><p class="eyebrow"><T zh="博客" en="Blog" /> · {post.data.date.toISOString().slice(0,10)}</p><h1>{post.data.title}</h1><p>{post.data.description}</p></header>{headings.length>0 && <nav class="toc" aria-label="文章目录" data-zh-aria-label="文章目录" data-en-aria-label="Table of contents"><strong><T zh="文章目录" en="On this page" /></strong><ul>{headings.filter(h=>h.depth===2).map(h=><li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></nav>}<Content /><p><a href="/blog/"><T zh="← 全部文章" en="← All posts" /></a></p></article></Base>
