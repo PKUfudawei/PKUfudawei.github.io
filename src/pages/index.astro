@@ -1,10 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
+import SocialLinks from '../components/SocialLinks.astro';
 import { getCollection } from 'astro:content';
 const posts = (await getCollection('posts', ({data}) => !data.draft)).sort((a,b) => b.data.date.valueOf()-a.data.date.valueOf()).slice(0,3);
 ---
 <Base>
-<section class="hero"><p class="eyebrow">A personal corner of the web</p><h1>Dawei Fu<span class="brand-dot">.</span></h1><p class="intro">Writing, ideas, and a few useful tools<br />for keeping up with AI.</p><div class="socials"><a href="https://github.com/PKUfudawei">GitHub ↗</a><a href="https://scholar.google.com/citations?user=87YQFMQAAAAJ&hl=en">Google Scholar ↗</a><a href="/resume.pdf">Curriculum vitae ↗</a></div><p class="signature">Go with vibe!</p></section>
+<section class="hero"><h1>Dawei Fu</h1><SocialLinks /><p class="signature">Go with vibe!</p></section>
 {posts.length > 0 && <section class="section"><div class="section-heading"><h2>Recent writing</h2><a href="/blog/">All writing →</a></div><ul class="post-list">{posts.map(post => <li><p class="note">{post.data.date.toISOString().slice(0,10)}</p><h2><a href={`/blog/${post.id}/`}>{post.data.title}</a></h2><p class="muted">{post.data.description}</p></li>)}</ul></section>}
 <section class="section"><div class="section-heading"><h2>Useful things</h2><span class="note">A small collection, kept current.</span></div><div class="resource-grid"><a class="resource" href="/ai-conference-due/"><span class="number">01 / CONFERENCES</span><h3>Keep the next deadline in sight.</h3><p>Submission dates for nine AI, computer vision, and NLP conferences, in Beijing time.</p><span class="arrow">Explore deadlines →</span></a><a class="resource" href="/llm-evaluation/"><span class="number">02 / LEADERBOARDS</span><h3>Follow the models. See the numbers.</h3><p>Snapshots from Artificial Analysis, Arena, and LiveBench, together in one place.</p><span class="arrow">View leaderboards →</span></a></div></section>
 </Base>
