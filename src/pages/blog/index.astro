@@ -1,0 +1,6 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const posts=(await getCollection('posts',({data})=>!data.draft)).sort((a,b)=>b.data.date.valueOf()-a.data.date.valueOf());
+---
+<Base title="Writing"><header class="page-heading"><p class="eyebrow">Notes & ideas</p><h1>Writing<span class="brand-dot">.</span></h1><p>A place for longer thoughts.</p></header>{posts.length ? <ul class="post-list">{posts.map(post=><li><time class="note" datetime={post.data.date.toISOString()}>{post.data.date.toISOString().slice(0,10)}</time><h2><a href={`/blog/${post.id}/`}>{post.data.title}</a></h2><p class="muted">{post.data.description}</p></li>)}</ul> : <p class="empty">No posts yet. In the meantime, explore the <a href="/ai-conference-due/">conference calendar</a> or <a href="/llm-evaluation/">model leaderboards</a>.</p>}</Base>

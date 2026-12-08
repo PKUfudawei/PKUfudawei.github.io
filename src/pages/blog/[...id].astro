@@ -1,0 +1,8 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import 'katex/dist/katex.min.css';
+export async function getStaticPaths(){return (await getCollection('posts',({data})=>!data.draft)).map(post=>({params:{id:post.id},props:{post}}));}
+const {post}=Astro.props;const {Content,headings}=await render(post);
+---
+<Base title={post.data.title} description={post.data.description}><article class="prose"><header class="page-heading"><p class="eyebrow">Writing · {post.data.date.toISOString().slice(0,10)}</p><h1>{post.data.title}</h1><p>{post.data.description}</p></header>{headings.length>0 && <nav class="toc" aria-label="Table of contents"><strong>On this page</strong><ul>{headings.filter(h=>h.depth===2).map(h=><li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></nav>}<Content /><p><a href="/blog/">← All writing</a></p></article></Base>

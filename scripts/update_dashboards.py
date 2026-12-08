@@ -13,7 +13,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "hugo/static/data/dashboards.json"
+OUTPUT = ROOT / "data/dashboards.json"
 NOW = datetime.now(timezone.utc)
 HEADERS = {"User-Agent": "PKUfudawei.github.io dashboard updater (GitHub Actions)"}
 GROUPS = {

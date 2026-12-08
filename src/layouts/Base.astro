@@ -1,0 +1,37 @@
+---
+import '../styles/global.css';
+import '@fontsource/source-serif-4/latin-400.css';
+import '@fontsource/source-serif-4/latin-600.css';
+import '@fontsource/source-sans-3/latin-400.css';
+import '@fontsource/source-sans-3/latin-600.css';
+interface Props { title?: string; description?: string; wide?: boolean; lang?: string }
+const { title, description = 'Dawei Fu’s personal website. Writing, AI conference deadlines, and LLM leaderboards.', wide = false, lang = 'en' } = Astro.props;
+const fullTitle = title ? `${title} · Dawei Fu` : 'Dawei Fu';
+const path = Astro.url.pathname;
+const nav = [['/', 'Home'], ['/blog/', 'Writing'], ['/ai-conference-due/', 'Conferences'], ['/llm-evaluation/', 'Leaderboards']];
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title><meta name="description" content={description} /><meta name="author" content="Dawei Fu" />
+  <link rel="canonical" href={new URL(path, Astro.site)} /><link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" /><link rel="alternate" type="application/rss+xml" title="Dawei Fu" href="/index.xml" />
+  <meta property="og:title" content={fullTitle} /><meta property="og:description" content={description} /><meta property="og:type" content="website" /><meta property="og:url" content={new URL(path, Astro.site)} /><meta name="twitter:card" content="summary" />
+  <script is:inline>
+    try { const saved = localStorage.getItem('theme'); document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch {}
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="/">Dawei Fu<span class="brand-dot">.</span></a>
+  <nav aria-label="Main navigation">{nav.map(([url,label]) => <a href={url} aria-current={(url === '/' ? path === '/' : path.startsWith(url)) ? 'page' : undefined}>{label}</a>)}</nav>
+  <button class="theme-toggle" aria-label="Switch color theme" title="Switch color theme"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button>
+</header>
+<main id="main" class:list={['container', { wide }]}><slot /></main>
+<footer class="site-footer"><span>© {new Date().getFullYear()} Dawei Fu</span><span>Go with vibe! <span class="footer-dot">·</span> <a href="/index.xml">RSS</a></span></footer>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.theme-toggle');
+  button?.addEventListener('click', () => { const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = next; try { localStorage.setItem('theme', next); } catch {} });
+</script>
+</body></html>

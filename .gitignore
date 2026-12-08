@@ -220,3 +220,11 @@ __marimo__/
 # Hugo
 /hugo/public/
 .hugo_build.lock
+
+# Astro and browser checks
+node_modules/
+.astro/
+playwright-report/
+test-results/
+!src/lib/
+!src/lib/**
