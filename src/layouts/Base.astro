@@ -32,13 +32,17 @@ const nav = [['/', '首页', 'Home'], ['/blog/', '博客', 'Blog'], ['/ai-confer
 <a class="skip" href="#main"><T zh="跳到正文" en="Skip to content" /></a>
 <header class="site-header"><a class="brand" href="/"><T zh="付大为" en="Dawei Fu" /></a>
   <nav aria-label="主导航" data-zh-aria-label="主导航" data-en-aria-label="Main navigation">{nav.map(([url,zh,en]) => <a href={url} aria-current={(url === '/' ? path === '/' : path.startsWith(url)) ? 'page' : undefined}><T zh={zh} en={en} /></a>)}</nav>
-  <button class="language-toggle" aria-label="Switch to English" hidden><T zh="EN" en="中文" /></button>
+  <div class="language-switch" role="group" aria-label="语言" data-zh-aria-label="语言" data-en-aria-label="Language" hidden>
+    <button type="button" data-language="zh-CN" lang="zh-CN" aria-pressed="true">中文</button>
+    <button type="button" data-language="en" lang="en" aria-pressed="false">English</button>
+  </div>
   <button class="theme-toggle" aria-label="切换明暗主题" title="切换明暗主题" data-zh-aria-label="切换明暗主题" data-en-aria-label="Switch color theme" data-zh-title="切换明暗主题" data-en-title="Switch color theme"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button>
 </header>
 <main id="main" class:list={['container', { wide }]}><slot /></main>
-<footer class="site-footer"><span>© {new Date().getFullYear()} <T zh="付大为" en="Dawei Fu" /></span><span><T zh="随心而行" en="Go with vibe!" /></span></footer>
+<footer class="site-footer"><span>© {new Date().getFullYear()} <T zh="付大为" en="Dawei Fu" /></span><span><T zh="一期一祈" en="A prayer for every encounter" /></span></footer>
 <script>
-  const languageButton=document.querySelector<HTMLButtonElement>('.language-toggle')!;
+  const languageSwitch=document.querySelector<HTMLElement>('.language-switch')!;
+  const languageButtons=languageSwitch.querySelectorAll<HTMLButtonElement>('button[data-language]');
   const applyLanguage=()=>{
     const english=document.documentElement.lang==='en';
     const prefix=english?'en':'zh';
@@ -48,16 +52,15 @@ const nav = [['/', '首页', 'Home'], ['/blog/', '博客', 'Blog'], ['/ai-confer
       document.querySelectorAll(`[data-${prefix}-${attribute}]`).forEach(el=>el.setAttribute(attribute,el.getAttribute(`data-${prefix}-${attribute}`)!));
     }
     document.querySelectorAll<HTMLOptionElement>('option[data-zh]').forEach(option=>{option.textContent=option.getAttribute(`data-${prefix}`);});
-    languageButton.setAttribute('aria-label',english?'切换到中文':'Switch to English');
-    languageButton.title=english?'切换到中文':'Switch to English';
+    languageButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.language===document.documentElement.lang)));
     document.dispatchEvent(new Event('languagechange'));
   };
-  languageButton.hidden=false;
-  languageButton.addEventListener('click',()=>{
-    document.documentElement.lang=document.documentElement.lang==='en'?'zh-CN':'en';
+  languageSwitch.hidden=false;
+  languageButtons.forEach(button=>button.addEventListener('click',()=>{
+    document.documentElement.lang=button.dataset.language!;
     try{localStorage.setItem('language',document.documentElement.lang);}catch{}
     applyLanguage();
-  });
+  }));
   applyLanguage();
   const button = document.querySelector<HTMLButtonElement>('.theme-toggle');
   button?.addEventListener('click', () => { const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = next; try { localStorage.setItem('theme', next); } catch {} });

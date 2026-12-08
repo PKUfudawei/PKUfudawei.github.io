@@ -6,6 +6,6 @@ import { getCollection } from 'astro:content';
 const posts = (await getCollection('posts', ({data}) => !data.draft)).sort((a,b) => b.data.date.valueOf()-a.data.date.valueOf()).slice(0,3);
 ---
 <Base>
-<section class="hero"><h1><T zh="付大为" en="Dawei Fu" /></h1><SocialLinks /><p class="signature"><T zh="随心而行" en="Go with vibe!" /></p></section>
+<section class="hero"><h1><T zh="付大为" en="Dawei Fu" /></h1><SocialLinks /><p class="signature"><T zh="一期一祈" en="A prayer for every encounter" /></p></section>
 {posts.length > 0 && <section class="section"><div class="section-heading"><h2><T zh="最新文章" en="Recent posts" /></h2><a href="/blog/"><T zh="全部文章 →" en="All posts →" /></a></div><ul class="post-list">{posts.map(post => <li><p class="note">{post.data.date.toISOString().slice(0,10)}</p><h2><a href={`/blog/${post.id}/`}>{post.data.title}</a></h2><p class="muted">{post.data.description}</p></li>)}</ul></section>}
 </Base>

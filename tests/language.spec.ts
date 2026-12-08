@@ -6,14 +6,19 @@ test('Chinese default, translated name, and language persistence',async({page})=
  await expect(page.locator('h1')).toHaveText(/付大为/);
  await expect(page.locator('h1 .i18n-en')).toBeHidden();
  await expect(page).toHaveTitle('付大为');
- await page.getByRole('button',{name:'Switch to English'}).click();
+ await expect(page.getByRole('button',{name:'中文',exact:true})).toHaveAttribute('aria-pressed','true');
+ await expect(page.locator('.signature .i18n-zh')).toHaveText('一期一祈');
+ await page.getByRole('button',{name:'English',exact:true}).click();
  await expect(page.locator('h1 .i18n-en')).toBeVisible();
  await expect(page).toHaveTitle('Dawei Fu');
+ await expect(page.getByRole('button',{name:'English',exact:true})).toHaveAttribute('aria-pressed','true');
+ await expect(page.getByRole('button',{name:'中文',exact:true})).toHaveAttribute('aria-pressed','false');
+ await expect(page.locator('.signature .i18n-en')).toHaveText('A prayer for every encounter');
  await page.getByRole('link',{name:'Blog',exact:true}).click();
  await expect(page.locator('html')).toHaveAttribute('lang','en');
  await expect(page.getByText('No posts yet.',{exact:true})).toBeVisible();
  await page.reload();await expect(page.locator('html')).toHaveAttribute('lang','en');
- await page.getByRole('button',{name:'切换到中文'}).click();
+ await page.getByRole('button',{name:'中文',exact:true}).click();
  await expect(page.getByText('暂无文章。',{exact:true})).toBeVisible();
  await page.reload();await expect(page.locator('html')).toHaveAttribute('lang','zh-CN');
 });
@@ -24,7 +29,7 @@ test('language switches dynamic controls without losing leaderboard state',async
  await panel.locator('.company-filter').check();
  await panel.locator('.next').click();
  await panel.locator('summary').click();
- await page.getByRole('button',{name:'Switch to English'}).click();
+ await page.getByRole('button',{name:'English',exact:true}).click();
  await expect(panel.locator('.company-filter')).toBeChecked();
  await expect(panel.locator('.page-status')).toHaveText(/^2 \/ /);
  await expect(panel.locator('.row-count')).toContainText('Showing');
@@ -33,14 +38,14 @@ test('language switches dynamic controls without losing leaderboard state',async
  await expect(panel.locator('.page-size option[value=all]')).toHaveText('All');
  await page.getByRole('tab',{name:'Arena',exact:true}).click();
  await expect(page.locator('#panel-arena .refresh-warning .i18n-en')).toBeVisible();
- await page.getByRole('button',{name:'切换到中文'}).click();
+ await page.getByRole('button',{name:'中文',exact:true}).click();
  await expect(page.locator('#panel-arena')).toBeVisible();
  await expect(page.locator('#panel-arena .row-count')).toContainText('显示');
 });
 
 test('English UI has no untranslated Chinese and fits mobile',async({page})=>{
  await page.setViewportSize({width:390,height:844});
- await page.goto('/');await page.getByRole('button',{name:'Switch to English'}).click();
+ await page.goto('/');await page.getByRole('button',{name:'English',exact:true}).click();
  for(const path of ['/','/blog/','/ai-conference-due/','/llm-evaluation/','/404.html']){
   await page.goto(path);await expect(page.locator('html')).toHaveAttribute('lang','en');
   // The language selector intentionally retains the target language's name.
@@ -53,6 +58,6 @@ test('English UI has no untranslated Chinese and fits mobile',async({page})=>{
 
 test('storage unavailable still allows switching languages',async({page})=>{
  await page.addInitScript(()=>{Object.defineProperty(window,'localStorage',{get(){throw new Error('Storage disabled');}});});
- await page.goto('/');await page.getByRole('button',{name:'Switch to English'}).click();
+ await page.goto('/');await page.getByRole('button',{name:'English',exact:true}).click();
  await expect(page.locator('html')).toHaveAttribute('lang','en');
 });

@@ -66,7 +66,7 @@ snapshot fallback regression checks.
 
 ## Languages
 
-Chinese is the default language (付大为). The header's EN / 中文 control switches
+Chinese is the default language (付大为). The header's 中文 / English selector highlights the current language, switches
 all site interface text and remembers the choice in local storage. English uses
 Dawei Fu. Existing URLs remain unchanged. Without JavaScript the site is readable
 in Chinese. Article content and model/conference proper names retain their original
