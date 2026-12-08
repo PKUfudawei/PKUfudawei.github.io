@@ -8,7 +8,7 @@ interface Props { title?: string; description?: string; wide?: boolean; lang?: s
 const { title, description = 'Dawei Fu’s personal website. Writing, AI conference deadlines, and LLM leaderboards.', wide = false, lang = 'en' } = Astro.props;
 const fullTitle = title ? `${title} · Dawei Fu` : 'Dawei Fu';
 const path = Astro.url.pathname;
-const nav = [['/', 'Home'], ['/blog/', 'Writing'], ['/ai-conference-due/', 'Conferences'], ['/llm-evaluation/', 'Leaderboards']];
+const nav = [['/', 'Home'], ['/blog/', 'Writing'], ['/ai-conference-due/', 'AI Conferences'], ['/llm-evaluation/', 'LLM Evaluations']];
 ---
 <!doctype html>
 <html lang={lang}>
