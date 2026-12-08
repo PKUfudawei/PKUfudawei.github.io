@@ -29,7 +29,7 @@ const nav = [['/', 'Home'], ['/blog/', 'Writing'], ['/ai-conference-due/', 'AI C
   <button class="theme-toggle" aria-label="Switch color theme" title="Switch color theme"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button>
 </header>
 <main id="main" class:list={['container', { wide }]}><slot /></main>
-<footer class="site-footer"><span>© {new Date().getFullYear()} Dawei Fu</span><span>Go with vibe! <span class="footer-dot">·</span> <a href="/index.xml">RSS</a></span></footer>
+<footer class="site-footer"><span>© {new Date().getFullYear()} Dawei Fu</span><span>Go with vibe!</span></footer>
 <script>
   const button = document.querySelector<HTMLButtonElement>('.theme-toggle');
   button?.addEventListener('click', () => { const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = next; try { localStorage.setItem('theme', next); } catch {} });
