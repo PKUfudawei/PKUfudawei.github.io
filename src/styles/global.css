@@ -9,3 +9,4 @@ th:first-child{white-space:nowrap}table caption{text-align:left;padding:.5rem 1.
 @media(max-width:700px){.site-header nav{flex-wrap:wrap;justify-content:flex-start;gap:.8rem 1.1rem}}
 .socials a[data-brand=github]{color:#181717}.socials a[data-brand=scholar]{color:#4285f4}.socials a[data-brand=linkedin]{color:#0a66c2}
 :root[data-theme=dark] .socials a[data-brand=github]{color:#fff}
+.refresh-warning{margin:.65rem 0;padding:.65rem .9rem;border-left:3px solid var(--accent);background:var(--soft);font-size:.85rem;color:var(--text)}

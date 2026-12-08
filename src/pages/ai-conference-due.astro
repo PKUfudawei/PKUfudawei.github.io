@@ -1,9 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
+import RefreshStatus from '../components/RefreshStatus.astro';
 import { data, date, safeURL } from '../lib/data';
 const groups = [['AI','Artificial intelligence'],['CV','Computer vision'],['NLP','Natural language processing']];
 ---
-<Base title="AI Conference Deadlines" wide lang="zh-CN"><header class="page-heading"><p class="eyebrow">The research calendar</p><h1>AI conferences</h1><p>AI、CV、NLP 三大会的投稿时间。统一显示北京时间，截止日期以会议官网为准。</p></header><p class="note">数据抓取：{date(data.conferences.updated_at)} · 每 6 小时检查更新</p>
+<Base title="AI Conference Deadlines" wide lang="zh-CN"><header class="page-heading"><p class="eyebrow">The research calendar</p><h1>AI conferences</h1><p>AI、CV、NLP 三大会的投稿时间。统一显示北京时间，截止日期以会议官网为准。</p></header><RefreshStatus source="conferences" updatedAt={data.conferences.updated_at} />
 {groups.map(([key,label]) => <section class="conference-group"><h2>{key}<span>{label}</span></h2><div class="conference-grid">{data.conferences.items.filter(item=>item.group===key).map(item=>{
  const edition = item.next || item.last; const future = edition && new Date(edition.paper).valueOf() > Date.now();
  return <article class="conference-card"><h3><a href={safeURL(edition?.url || item.source)}>{item.name} <span>{edition?.year}</span></a></h3>{edition ? <><div><span class="deadline-label">全文截止 · 北京时间</span><time class="deadline" datetime={edition.paper}>{date(edition.paper)}</time></div>{edition.abstract && <p class="note">摘要截止<br />{date(edition.abstract)}</p>}<p class="status" data-deadline={edition.paper}>{future ? `约 ${Math.ceil((new Date(edition.paper).valueOf()-Date.now())/86400000)} 天后截止` : '已过期 · 下一届时间待公布'}</p><p class="note">原始时区 {edition.timezone}</p></> : <p class="note">下一届截稿时间待公布</p>}<a class="source" href={safeURL(item.source)}>数据来源 ↗</a></article>;

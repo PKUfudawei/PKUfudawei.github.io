@@ -48,7 +48,7 @@ Source version and fetch timestamps remain visible, including stale-data notices
 
 Conference deadlines come from CCF Deadlines. Artificial Analysis uses its public
 leaderboard; Arena uses a public text rendering service; LiveBench uses its public
-category CSV and model directory. Upstream format changes can interrupt refreshes.
+category CSV and model directory, using its published category weights. Upstream format changes can interrupt refreshes.
 The company filter selects the highest score per known organization in each board;
 unknown organizations are omitted from that filtered view.
 
@@ -56,3 +56,10 @@ The initial dashboard content is generated as HTML. JavaScript enhances tabs,
 pagination, company filtering, theme selection, and deadline status. Existing URLs
 `/ai-conference-due/`, `/llm-evaluation/`, `/resume.pdf`, `/index.xml`, `/sitemap.xml`
 and `/page/1/` remain available.
+
+Refresh metadata records each source's latest attempt separately from its last
+successful snapshot. Pages show a failure notice when a source cannot refresh.
+A scheduled/manual workflow deploys available data first, then marks refresh
+health as failed if any source failed; a green build alone is not proof of fresh
+data. Run `python -m unittest discover -s tests -p 'test_*.py'` for parser and
+snapshot fallback regression checks.

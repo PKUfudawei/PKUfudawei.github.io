@@ -15,16 +15,18 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      refresh_failed: ${{ steps.refresh_status.outputs.failed }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        if: github.event_name != 'push'
         with:
           python-version: '3.12'
+      - run: python -m pip install PyYAML==6.0.3
+      - run: python -m unittest discover -s tests -p 'test_*.py'
       - name: Refresh snapshots
         if: github.event_name != 'push'
         run: |
-          python -m pip install PyYAML==6.0.3
           python scripts/update_dashboards.py
       - uses: actions/setup-node@v4
         with:
@@ -40,6 +42,17 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update dashboard snapshots'
           git push
+      - name: Record refresh health
+        id: refresh_status
+        if: github.event_name != 'push'
+        run: |
+          python - <<'PYTHON'
+          import json, os
+          data = json.load(open('data/dashboards.json'))
+          failed = any(item['status'] == 'error' for item in data.get('refresh', {}).values())
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write(f"failed={str(failed).lower()}\n")
+          PYTHON
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -54,3 +67,12 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+  refresh-health:
+    needs: [build, deploy]
+    if: needs.build.outputs.refresh_failed == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report failed sources after publishing available data
+        run: |
+          echo "::error::One or more sources failed to refresh. Available snapshots and failure notices were deployed. See the build summary."
+          exit 1
