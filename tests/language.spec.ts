@@ -7,13 +7,13 @@ test('Chinese default, translated name, and language persistence',async({page})=
  await expect(page.locator('h1 .i18n-en')).toBeHidden();
  await expect(page).toHaveTitle('付大为');
  await expect(page.getByRole('button',{name:'中文',exact:true})).toHaveAttribute('aria-pressed','true');
- await expect(page.locator('.signature .i18n-zh')).toHaveText('一期一祈');
+ await expect(page.locator('.signature .i18n-zh')).toHaveText('更好的，还在前方');
  await page.getByRole('button',{name:'English',exact:true}).click();
  await expect(page.locator('h1 .i18n-en')).toBeVisible();
  await expect(page).toHaveTitle('Dawei Fu');
  await expect(page.getByRole('button',{name:'English',exact:true})).toHaveAttribute('aria-pressed','true');
  await expect(page.getByRole('button',{name:'中文',exact:true})).toHaveAttribute('aria-pressed','false');
- await expect(page.locator('.signature .i18n-en')).toHaveText('A prayer for every encounter');
+ await expect(page.locator('.signature .i18n-en')).toHaveText('Better yet to come');
  await page.getByRole('link',{name:'Blog',exact:true}).click();
  await expect(page.locator('html')).toHaveAttribute('lang','en');
  await expect(page.getByText('No posts yet.',{exact:true})).toBeVisible();

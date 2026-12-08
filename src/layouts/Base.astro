@@ -39,7 +39,7 @@ const nav = [['/', '首页', 'Home'], ['/blog/', '博客', 'Blog'], ['/ai-confer
   <button class="theme-toggle" aria-label="切换明暗主题" title="切换明暗主题" data-zh-aria-label="切换明暗主题" data-en-aria-label="Switch color theme" data-zh-title="切换明暗主题" data-en-title="Switch color theme"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button>
 </header>
 <main id="main" class:list={['container', { wide }]}><slot /></main>
-<footer class="site-footer"><span>© {new Date().getFullYear()} <T zh="付大为" en="Dawei Fu" /></span><span><T zh="一期一祈" en="A prayer for every encounter" /></span></footer>
+<footer class="site-footer"><span>© {new Date().getFullYear()} <T zh="付大为" en="Dawei Fu" /></span><span><T zh="更好的，还在前方" en="Better yet to come" /></span></footer>
 <script>
   const languageSwitch=document.querySelector<HTMLElement>('.language-switch')!;
   const languageButtons=languageSwitch.querySelectorAll<HTMLButtonElement>('button[data-language]');
