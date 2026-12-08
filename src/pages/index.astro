@@ -6,5 +6,5 @@ const posts = (await getCollection('posts', ({data}) => !data.draft)).sort((a,b)
 ---
 <Base>
 <section class="hero"><h1>Dawei Fu</h1><SocialLinks /><p class="signature">Go with vibe!</p></section>
-{posts.length > 0 && <section class="section"><div class="section-heading"><h2>Recent writing</h2><a href="/blog/">All writing →</a></div><ul class="post-list">{posts.map(post => <li><p class="note">{post.data.date.toISOString().slice(0,10)}</p><h2><a href={`/blog/${post.id}/`}>{post.data.title}</a></h2><p class="muted">{post.data.description}</p></li>)}</ul></section>}
+{posts.length > 0 && <section class="section"><div class="section-heading"><h2>Recent posts</h2><a href="/blog/">All posts →</a></div><ul class="post-list">{posts.map(post => <li><p class="note">{post.data.date.toISOString().slice(0,10)}</p><h2><a href={`/blog/${post.id}/`}>{post.data.title}</a></h2><p class="muted">{post.data.description}</p></li>)}</ul></section>}
 </Base>

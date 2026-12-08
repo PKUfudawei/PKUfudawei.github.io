@@ -1,13 +1,26 @@
 ---
 import {data, date} from '../lib/data';
-interface Props { source: string; updatedAt: string }
-const {source,updatedAt}=Astro.props;
+interface Props { source: string; updatedAt: string; version?: string | null; metric?: string }
+const {source,updatedAt,version,metric}=Astro.props;
 const snapshot=data as typeof data & {refresh?: Record<string,{attempted_at:string;status:string;error?:string}>};
 const refresh=snapshot.refresh?.[source];
 const attempted=refresh?.attempted_at || data.attempted_at;
 const failed=refresh?.status==='error';
-const overdue=Date.now()-new Date(updatedAt).valueOf()>48*60*60*1000;
+const denied=failed && /403|denied automated access/i.test(refresh?.error || '');
 ---
-<p class="note">最后成功抓取：{date(updatedAt)}（北京时间）</p>
-<p class="note">最近检查：{date(attempted)} · 每 6 小时尝试更新</p>
-{(failed || overdue) && <p class="refresh-warning" role="status">{failed?'最近一次更新失败，当前展示上次成功快照。':'超过 48 小时未成功更新，当前快照可能已过期。'} 请以原网站为准。</p>}
+<div class="data-meta">
+  <div class="data-summary note">
+    {version && <span>评测版本 <time datetime={version}>{version}</time></span>}
+    <span>同步于 <time datetime={updatedAt} title={`${date(updatedAt)}（北京时间）`}>{date(updatedAt).slice(5)}（北京时间）</time></span>
+  </div>
+  <details class="data-details">
+    <summary>数据详情</summary>
+    <dl>
+      {metric && <div><dt>评分指标</dt><dd>{metric}</dd></div>}
+      <div><dt>同步时间</dt><dd>{date(updatedAt)}（北京时间）</dd></div>
+      <div><dt>最近检查</dt><dd>{date(attempted)}（北京时间）</dd></div>
+      <div><dt>更新频率</dt><dd>每 6 小时尝试同步</dd></div>
+    </dl>
+  </details>
+</div>
+{failed && <p class="refresh-warning" role="status">暂未同步：{denied?'来源限制自动访问':'最近一次更新失败'}，当前展示历史快照。</p>}
