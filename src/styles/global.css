@@ -7,3 +7,5 @@ th:first-child{white-space:nowrap}table caption{text-align:left;padding:.5rem 1.
 @media(max-width:700px){.section-heading{flex-direction:column;align-items:flex-start;gap:.5rem}}
 .socials{gap:.75rem}.socials a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:5px}.socials a:hover{background:var(--soft)}
 @media(max-width:700px){.site-header nav{flex-wrap:wrap;justify-content:flex-start;gap:.8rem 1.1rem}}
+.socials a[data-brand=github]{color:#181717}.socials a[data-brand=scholar]{color:#4285f4}.socials a[data-brand=linkedin]{color:#0a66c2}
+:root[data-theme=dark] .socials a[data-brand=github]{color:#fff}
