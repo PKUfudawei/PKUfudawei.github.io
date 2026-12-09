@@ -1,7 +1,7 @@
 {
-  "attempted_at": "2026-12-09T03:45:11Z",
+  "attempted_at": "2026-12-09T20:48:37Z",
   "conferences": {
-    "updated_at": "2026-12-09T03:45:11Z",
+    "updated_at": "2026-12-09T20:48:37Z",
     "items": [
       {
         "name": "NeurIPS",
@@ -132,7 +132,7 @@
     ]
   },
   "artificial_analysis": {
-    "updated_at": "2026-12-09T03:45:11Z",
+    "updated_at": "2026-12-09T20:48:37Z",
     "source_date": null,
     "url": "https://artificialanalysis.ai/leaderboards/models",
     "metric": "Intelligence Index",
@@ -818,223 +818,230 @@
       },
       {
         "rank": 98,
+        "name": "Nanbeige4.3-3B",
+        "score": 14.9,
+        "company": "Nanbeige",
+        "url": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      {
+        "rank": 99,
         "name": "Solar Pro 4",
         "score": 14.2,
         "company": "Upstage",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 99,
+        "rank": 100,
         "name": "K2 Horizon 32B",
         "score": 13.9,
         "company": "Institute of Foundation Models",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 100,
+        "rank": 101,
         "name": "K2 Horizon MoVA 36B A4B",
         "score": 13.8,
         "company": "Institute of Foundation Models",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 101,
+        "rank": 102,
         "name": "Apodex 1.1",
         "score": 13.7,
         "company": "Apodex",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 102,
+        "rank": 103,
         "name": "Nemotron 3.5 Super VL",
         "score": 13.6,
         "company": "NVIDIA",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 103,
+        "rank": 104,
         "name": "DeepSeek V4 Pro 0813 (Non-reasoning)",
         "score": 12.6,
         "company": "DeepSeek",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 104,
+        "rank": 105,
         "name": "Inkling (Xhigh)",
         "score": 12.5,
         "company": "Thinking Machines",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 105,
+        "rank": 106,
         "name": "Nemotron 3 Ultra 550B A55B (Reasoning)",
         "score": 11.8,
         "company": "NVIDIA",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 106,
+        "rank": 107,
         "name": "Gemini 3.5 Flash-Lite",
         "score": 11.7,
         "company": "Google",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 107,
+        "rank": 108,
         "name": "Inkling (High)",
         "score": 11.0,
         "company": "Thinking Machines",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 108,
+        "rank": 109,
         "name": "MiniCPM5-15B-A2.5B",
         "score": 10.9,
         "company": "OpenBMB",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 109,
+        "rank": 110,
         "name": "Mi:dm K 3.0 Pro",
         "score": 10.6,
         "company": "Korea Telecom",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 110,
+        "rank": 111,
         "name": "K2 Horizon 7B",
         "score": 10.6,
         "company": "Institute of Foundation Models",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 111,
+        "rank": 112,
         "name": "GPT-6 Luna (Low)",
         "score": 9.7,
         "company": "OpenAI",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 112,
+        "rank": 113,
         "name": "GPT-6 Luna (Non-reasoning)",
         "score": 9.4,
         "company": "OpenAI",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 113,
+        "rank": 114,
         "name": "A.X-K2",
         "score": 9.0,
         "company": "SK Telecom",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 114,
+        "rank": 115,
         "name": "K2 Horizon 3.7B",
         "score": 8.0,
         "company": "Institute of Foundation Models",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 115,
+        "rank": 116,
         "name": "K-EXAONE 2.0",
         "score": 7.6,
         "company": "LG AI Research",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 116,
+        "rank": 117,
         "name": "Muse Glimmer (High)",
         "score": 6.3,
         "company": "Meta",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 117,
+        "rank": 118,
         "name": "Command A+",
         "score": 6.2,
         "company": "Cohere",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 118,
+        "rank": 119,
         "name": "LFM3-1.7B",
         "score": 6.0,
         "company": "Liquid AI",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 119,
+        "rank": 120,
         "name": "Nemotron 3.5 Lightning",
         "score": 5.5,
         "company": "NVIDIA",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 120,
+        "rank": 121,
         "name": "Gemma 4 E4B (Reasoning)",
         "score": 4.8,
         "company": "Google",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 121,
+        "rank": 122,
         "name": "Mistral Medium 3.5",
         "score": 4.6,
         "company": "Mistral",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 122,
+        "rank": 123,
         "name": "Gemma 4 31B (Reasoning)",
         "score": 4.4,
         "company": "Google",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 123,
+        "rank": 124,
         "name": "Mistral Small 4 (Reasoning)",
         "score": 4.3,
         "company": "Mistral",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 124,
+        "rank": 125,
         "name": "Gemma 4 26B A4B (Reasoning)",
         "score": 4.0,
         "company": "Google",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 125,
+        "rank": 126,
         "name": "gpt-oss-120b (High)",
         "score": 3.8,
         "company": "OpenAI",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 126,
+        "rank": 127,
         "name": "North Mini Code",
         "score": 3.4,
         "company": "Cohere",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 127,
+        "rank": 128,
         "name": "K2 Horizon 0.9B",
         "score": 2.7,
         "company": "Institute of Foundation Models",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 128,
+        "rank": 129,
         "name": "NVIDIA Nemotron 3 Nano 4B",
         "score": 1.8,
         "company": "NVIDIA",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 129,
+        "rank": 130,
         "name": "LFM3-VL-2B",
         "score": 1.7,
         "company": "Liquid AI",
@@ -3977,7 +3984,7 @@
     ]
   },
   "livebench": {
-    "updated_at": "2026-12-09T03:45:11Z",
+    "updated_at": "2026-12-09T20:48:37Z",
     "source_date": "2026-11-06",
     "url": "https://livebench.ai/",
     "metric": "Overall score (official category weights)",
@@ -4308,20 +4315,20 @@
   },
   "refresh": {
     "conferences": {
-      "attempted_at": "2026-12-09T03:45:11Z",
+      "attempted_at": "2026-12-09T20:48:37Z",
       "status": "ok"
     },
     "artificial_analysis": {
-      "attempted_at": "2026-12-09T03:45:11Z",
+      "attempted_at": "2026-12-09T20:48:37Z",
       "status": "ok"
     },
     "arena": {
-      "attempted_at": "2026-12-09T03:45:11Z",
+      "attempted_at": "2026-12-09T20:48:37Z",
       "status": "error",
       "error": "Arena denied automated access (HTTP 403); previous snapshot retained"
     },
     "livebench": {
-      "attempted_at": "2026-12-09T03:45:11Z",
+      "attempted_at": "2026-12-09T20:48:37Z",
       "status": "ok"
     }
   }
