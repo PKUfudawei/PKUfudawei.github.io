@@ -1,7 +1,7 @@
 {
-  "attempted_at": "2026-12-12T22:02:39Z",
+  "attempted_at": "2026-12-13T13:21:02Z",
   "conferences": {
-    "updated_at": "2026-12-12T22:02:39Z",
+    "updated_at": "2026-12-13T13:21:02Z",
     "items": [
       {
         "name": "NeurIPS",
@@ -132,7 +132,7 @@
     ]
   },
   "artificial_analysis": {
-    "updated_at": "2026-12-12T22:02:39Z",
+    "updated_at": "2026-12-13T13:21:02Z",
     "source_date": null,
     "url": "https://artificialanalysis.ai/leaderboards/models",
     "metric": "Intelligence Index",
@@ -624,7 +624,7 @@
         "rank": 70,
         "name": "Nex N3-Flash-Preview (max)",
         "score": 30.3,
-        "company": "MOSS AI",
+        "company": "Shanghai Innovation Institute",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
@@ -4054,7 +4054,7 @@
     ]
   },
   "livebench": {
-    "updated_at": "2026-12-12T22:02:39Z",
+    "updated_at": "2026-12-13T13:21:02Z",
     "source_date": "2026-11-06",
     "url": "https://livebench.ai/",
     "metric": "Overall score (official category weights)",
@@ -4392,20 +4392,20 @@
   },
   "refresh": {
     "conferences": {
-      "attempted_at": "2026-12-12T22:02:39Z",
+      "attempted_at": "2026-12-13T13:21:02Z",
       "status": "ok"
     },
     "artificial_analysis": {
-      "attempted_at": "2026-12-12T22:02:39Z",
+      "attempted_at": "2026-12-13T13:21:02Z",
       "status": "ok"
     },
     "arena": {
-      "attempted_at": "2026-12-12T22:02:39Z",
+      "attempted_at": "2026-12-13T13:21:02Z",
       "status": "error",
-      "error": "Arena text page did not contain a complete ranking"
+      "error": "HTTP Error 401: Unauthorized"
     },
     "livebench": {
-      "attempted_at": "2026-12-12T22:02:39Z",
+      "attempted_at": "2026-12-13T13:21:02Z",
       "status": "ok"
     }
   }
