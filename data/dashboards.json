@@ -1,7 +1,7 @@
 {
-  "attempted_at": "2026-12-17T05:45:49Z",
+  "attempted_at": "2026-12-17T12:56:17Z",
   "conferences": {
-    "updated_at": "2026-12-17T05:45:49Z",
+    "updated_at": "2026-12-17T12:56:17Z",
     "items": [
       {
         "name": "NeurIPS",
@@ -132,7 +132,7 @@
     ]
   },
   "artificial_analysis": {
-    "updated_at": "2026-12-17T05:45:49Z",
+    "updated_at": "2026-12-17T12:56:17Z",
     "source_date": null,
     "url": "https://artificialanalysis.ai/leaderboards/models",
     "metric": "Intelligence Index",
@@ -4047,7 +4047,7 @@
     ]
   },
   "livebench": {
-    "updated_at": "2026-12-17T05:45:49Z",
+    "updated_at": "2026-12-17T12:56:17Z",
     "source_date": "2026-12-16",
     "url": "https://livebench.ai/",
     "metric": "Overall score (official category weights)",
@@ -4273,20 +4273,20 @@
   },
   "refresh": {
     "conferences": {
-      "attempted_at": "2026-12-17T05:45:49Z",
+      "attempted_at": "2026-12-17T12:56:17Z",
       "status": "ok"
     },
     "artificial_analysis": {
-      "attempted_at": "2026-12-17T05:45:49Z",
+      "attempted_at": "2026-12-17T12:56:17Z",
       "status": "ok"
     },
     "arena": {
-      "attempted_at": "2026-12-17T05:45:49Z",
+      "attempted_at": "2026-12-17T12:56:17Z",
       "status": "error",
-      "error": "Arena text page did not contain a complete ranking"
+      "error": "Arena denied automated access (HTTP 403); previous snapshot retained"
     },
     "livebench": {
-      "attempted_at": "2026-12-17T05:45:49Z",
+      "attempted_at": "2026-12-17T12:56:17Z",
       "status": "ok"
     }
   }
