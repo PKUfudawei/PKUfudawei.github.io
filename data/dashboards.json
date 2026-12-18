@@ -1,7 +1,7 @@
 {
-  "attempted_at": "2026-12-17T22:00:13Z",
+  "attempted_at": "2026-12-18T05:14:13Z",
   "conferences": {
-    "updated_at": "2026-12-17T22:00:13Z",
+    "updated_at": "2026-12-18T05:14:13Z",
     "items": [
       {
         "name": "NeurIPS",
@@ -132,7 +132,7 @@
     ]
   },
   "artificial_analysis": {
-    "updated_at": "2026-12-17T22:00:13Z",
+    "updated_at": "2026-12-18T05:14:13Z",
     "source_date": null,
     "url": "https://artificialanalysis.ai/leaderboards/models",
     "metric": "Intelligence Index",
@@ -4061,7 +4061,7 @@
     ]
   },
   "livebench": {
-    "updated_at": "2026-12-17T22:00:13Z",
+    "updated_at": "2026-12-18T05:14:13Z",
     "source_date": "2026-12-16",
     "url": "https://livebench.ai/",
     "metric": "Overall score (official category weights)",
@@ -4208,83 +4208,90 @@
       },
       {
         "rank": 21,
+        "name": "mistral-5-nano",
+        "company": "Mistral AI",
+        "score": 64.6,
+        "url": "https://livebench.ai/"
+      },
+      {
+        "rank": 22,
         "name": "grok-4.7",
         "company": "xAI",
         "score": 64.2,
         "url": "https://livebench.ai/"
       },
       {
-        "rank": 22,
+        "rank": 23,
         "name": "mimo-v2.6-pro",
         "company": "Xiaomi",
         "score": 62.2,
         "url": "https://livebench.ai/"
       },
       {
-        "rank": 23,
+        "rank": 24,
         "name": "inkling-2-small",
         "company": "Thinking Machines",
         "score": 61.3,
         "url": "https://livebench.ai/"
       },
       {
-        "rank": 24,
+        "rank": 25,
         "name": "minimax-m3.1-flash",
         "company": "MiniMax",
         "score": 61.2,
         "url": "https://livebench.ai/"
       },
       {
-        "rank": 25,
+        "rank": 26,
         "name": "ergo-1.0",
         "company": "Amazon",
         "score": 60.4,
         "url": "https://livebench.ai/"
       },
       {
-        "rank": 26,
+        "rank": 27,
         "name": "glm-5.3-flash",
         "company": "Z.AI",
         "score": 59.4,
         "url": "https://livebench.ai/"
       },
       {
-        "rank": 27,
+        "rank": 28,
         "name": "gpt-6-luna",
         "company": "OpenAI",
         "score": 58.3,
         "url": "https://livebench.ai/"
       },
       {
-        "rank": 28,
+        "rank": 29,
         "name": "qwen4-35b-a3b",
         "company": "Alibaba",
         "score": 57.4,
         "url": "https://livebench.ai/"
       },
       {
-        "rank": 29,
+        "rank": 30,
         "name": "mistral-large-4-0",
         "company": "Mistral AI",
         "score": 57.0,
         "url": "https://livebench.ai/"
       },
       {
-        "rank": 30,
+        "rank": 31,
         "name": "inkling-2-mini",
         "company": "Thinking Machines",
         "score": 52.9,
         "url": "https://livebench.ai/"
       },
       {
-        "rank": 31,
+        "rank": 32,
         "name": "nemotron-super-vl-3.5",
         "company": "NVIDIA",
         "score": 43.7,
         "url": "https://livebench.ai/"
       },
       {
-        "rank": 32,
+        "rank": 33,
         "name": "nemotron-super-vl-3.5-nvfp4",
         "company": "NVIDIA",
         "score": 39.3,
@@ -4294,20 +4301,20 @@
   },
   "refresh": {
     "conferences": {
-      "attempted_at": "2026-12-17T22:00:13Z",
+      "attempted_at": "2026-12-18T05:14:13Z",
       "status": "ok"
     },
     "artificial_analysis": {
-      "attempted_at": "2026-12-17T22:00:13Z",
+      "attempted_at": "2026-12-18T05:14:13Z",
       "status": "ok"
     },
     "arena": {
-      "attempted_at": "2026-12-17T22:00:13Z",
+      "attempted_at": "2026-12-18T05:14:13Z",
       "status": "error",
-      "error": "Arena denied automated access (HTTP 403); previous snapshot retained"
+      "error": "Arena text page did not contain a complete ranking"
     },
     "livebench": {
-      "attempted_at": "2026-12-17T22:00:13Z",
+      "attempted_at": "2026-12-18T05:14:13Z",
       "status": "ok"
     }
   }
