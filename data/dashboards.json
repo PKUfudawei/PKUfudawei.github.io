@@ -1,7 +1,7 @@
 {
-  "attempted_at": "2026-12-18T21:55:09Z",
+  "attempted_at": "2026-12-19T05:03:47Z",
   "conferences": {
-    "updated_at": "2026-12-18T21:55:09Z",
+    "updated_at": "2026-12-19T05:03:47Z",
     "items": [
       {
         "name": "NeurIPS",
@@ -132,7 +132,7 @@
     ]
   },
   "artificial_analysis": {
-    "updated_at": "2026-12-18T21:55:09Z",
+    "updated_at": "2026-12-19T05:03:47Z",
     "source_date": null,
     "url": "https://artificialanalysis.ai/leaderboards/models",
     "metric": "Intelligence Index",
@@ -566,223 +566,230 @@
       },
       {
         "rank": 62,
+        "name": "Ling 3.2 Flash",
+        "score": 29.5,
+        "company": "InclusionAI",
+        "url": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      {
+        "rank": 63,
         "name": "ERNIE 5.5 Flash Preview",
         "score": 28.9,
         "company": "Baidu",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 63,
+        "rank": 64,
         "name": "GPT-6.1 Terra (Non-reasoning)",
         "score": 28.2,
         "company": "OpenAI",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 64,
+        "rank": 65,
         "name": "Claude Sonnet 5.5 (Medium, Default Fallback)",
         "score": 27.9,
         "company": "Anthropic",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 65,
+        "rank": 66,
         "name": "Grok 4.7 (Low)",
         "score": 27.8,
         "company": "SpaceXAI",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 66,
+        "rank": 67,
         "name": "Inkling 2 Small",
         "score": 27.8,
         "company": "Thinking Machines",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 67,
+        "rank": 68,
         "name": "MiMo-V2.6-Pro",
         "score": 27.4,
         "company": "Xiaomi",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 68,
+        "rank": 69,
         "name": "GLM-5.4 (Low)",
         "score": 26.5,
         "company": "Z.ai",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 69,
+        "rank": 70,
         "name": "Claude Haiku 5.5 (High)",
         "score": 26.3,
         "company": "Anthropic",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 70,
+        "rank": 71,
         "name": "GLM-5.3-Flash (Max)",
         "score": 25.9,
         "company": "Z.ai",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 71,
+        "rank": 72,
         "name": "Gemini Helium (Low)",
         "score": 25.1,
         "company": "Google",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 72,
+        "rank": 73,
         "name": "GPT-6.1 Terra (Low)",
         "score": 25.0,
         "company": "OpenAI",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 73,
+        "rank": 74,
         "name": "Mistral Large 4 (High)",
         "score": 24.4,
         "company": "Mistral",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 74,
+        "rank": 75,
         "name": "GPT-6 Luna (Max)",
         "score": 24.4,
         "company": "OpenAI",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 75,
+        "rank": 76,
         "name": "Qwen4 35B A3B (Xhigh)",
         "score": 23.9,
         "company": "Alibaba",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 76,
+        "rank": 77,
         "name": "Claude Sonnet 5.5 (Low, Default Fallback)",
         "score": 23.1,
         "company": "Anthropic",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 77,
+        "rank": 78,
         "name": "Solar Mini 4.5",
         "score": 22.7,
         "company": "Upstage",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 78,
+        "rank": 79,
         "name": "Tencent Hy4 Flash",
         "score": 22.3,
         "company": "Tencent",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 79,
+        "rank": 80,
         "name": "Claude Haiku 5.5 (Medium)",
         "score": 22.1,
         "company": "Anthropic",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 80,
+        "rank": 81,
         "name": "Gemini 4 Hydrogen (Low)",
         "score": 22.0,
         "company": "Google",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 81,
+        "rank": 82,
         "name": "Gemini Helium (Minimal)",
         "score": 20.9,
         "company": "Google",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 82,
+        "rank": 83,
         "name": "GPT-6 Luna (Xhigh)",
         "score": 20.6,
         "company": "OpenAI",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 83,
+        "rank": 84,
         "name": "Inkling 2 Mini",
         "score": 19.0,
         "company": "Thinking Machines",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 84,
+        "rank": 85,
         "name": "GPT-6 Luna (High)",
         "score": 18.8,
         "company": "OpenAI",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 85,
+        "rank": 86,
         "name": "Claude Haiku 5.5 (Low)",
         "score": 17.2,
         "company": "Anthropic",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 86,
+        "rank": 87,
         "name": "GPT-6 Luna (Medium)",
         "score": 16.3,
         "company": "OpenAI",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 87,
+        "rank": 88,
         "name": "Beam 1.0",
         "score": 15.4,
         "company": "Reflection",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 88,
+        "rank": 89,
         "name": "Qwen4 35B A3B (Non-reasoning)",
         "score": 14.0,
         "company": "Alibaba",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 89,
+        "rank": 90,
         "name": "Nemotron 3.5 Super VL",
         "score": 12.5,
         "company": "NVIDIA",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 90,
+        "rank": 91,
         "name": "GPT-6 Luna (Non-reasoning)",
         "score": 9.0,
         "company": "OpenAI",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 91,
+        "rank": 92,
         "name": "GPT-6 Luna (Low)",
         "score": 8.9,
         "company": "OpenAI",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 92,
+        "rank": 93,
         "name": "Command A+",
         "score": 5.9,
         "company": "Cohere",
         "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       {
-        "rank": 93,
+        "rank": 94,
         "name": "North Mini Code",
         "score": 3.3,
         "company": "Cohere",
@@ -3725,7 +3732,7 @@
     ]
   },
   "livebench": {
-    "updated_at": "2026-12-18T21:55:09Z",
+    "updated_at": "2026-12-19T05:03:47Z",
     "source_date": "2026-12-16",
     "url": "https://livebench.ai/",
     "metric": "Overall score (official category weights)",
@@ -3972,20 +3979,20 @@
   },
   "refresh": {
     "conferences": {
-      "attempted_at": "2026-12-18T21:55:09Z",
+      "attempted_at": "2026-12-19T05:03:47Z",
       "status": "ok"
     },
     "artificial_analysis": {
-      "attempted_at": "2026-12-18T21:55:09Z",
+      "attempted_at": "2026-12-19T05:03:47Z",
       "status": "ok"
     },
     "arena": {
-      "attempted_at": "2026-12-18T21:55:09Z",
+      "attempted_at": "2026-12-19T05:03:47Z",
       "status": "error",
       "error": "Arena text page did not contain a complete ranking"
     },
     "livebench": {
-      "attempted_at": "2026-12-18T21:55:09Z",
+      "attempted_at": "2026-12-19T05:03:47Z",
       "status": "ok"
     }
   }
