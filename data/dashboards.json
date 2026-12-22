@@ -1,7 +1,7 @@
 {
-  "attempted_at": "2026-12-22T13:55:09Z",
+  "attempted_at": "2026-12-22T23:00:08Z",
   "conferences": {
-    "updated_at": "2026-12-22T13:55:09Z",
+    "updated_at": "2026-12-22T23:00:08Z",
     "items": [
       {
         "name": "NeurIPS",
@@ -132,7 +132,7 @@
     ]
   },
   "artificial_analysis": {
-    "updated_at": "2026-12-22T13:55:09Z",
+    "updated_at": "2026-12-22T23:00:08Z",
     "source_date": null,
     "url": "https://artificialanalysis.ai/leaderboards/models",
     "metric": "Intelligence Index",
@@ -391,7 +391,7 @@
       },
       {
         "rank": 37,
-        "name": "Kimi K3.2 Flash",
+        "name": "Kimi K3.2 Flash (Max)",
         "score": 42.9,
         "company": "Kimi",
         "url": "https://artificialanalysis.ai/leaderboards/models"
@@ -3760,7 +3760,7 @@
     ]
   },
   "livebench": {
-    "updated_at": "2026-12-22T13:55:09Z",
+    "updated_at": "2026-12-22T23:00:08Z",
     "source_date": "2026-12-16",
     "url": "https://livebench.ai/",
     "metric": "Overall score (official category weights)",
@@ -3963,55 +3963,62 @@
       },
       {
         "rank": 29,
+        "name": "muse-glimmer-1.5",
+        "company": "Meta",
+        "score": 61.2,
+        "url": "https://livebench.ai/"
+      },
+      {
+        "rank": 30,
         "name": "ergo-1.0",
         "company": "Amazon",
         "score": 60.4,
         "url": "https://livebench.ai/"
       },
       {
-        "rank": 30,
+        "rank": 31,
         "name": "glm-5.3-flash",
         "company": "Z.AI",
         "score": 59.4,
         "url": "https://livebench.ai/"
       },
       {
-        "rank": 31,
+        "rank": 32,
         "name": "gpt-6-luna",
         "company": "OpenAI",
         "score": 58.3,
         "url": "https://livebench.ai/"
       },
       {
-        "rank": 32,
+        "rank": 33,
         "name": "qwen4-35b-a3b",
         "company": "Alibaba",
         "score": 57.4,
         "url": "https://livebench.ai/"
       },
       {
-        "rank": 33,
+        "rank": 34,
         "name": "mistral-large-4-0",
         "company": "Mistral AI",
         "score": 57.0,
         "url": "https://livebench.ai/"
       },
       {
-        "rank": 34,
+        "rank": 35,
         "name": "inkling-2-mini",
         "company": "Thinking Machines",
         "score": 52.9,
         "url": "https://livebench.ai/"
       },
       {
-        "rank": 35,
+        "rank": 36,
         "name": "nemotron-super-vl-3.5",
         "company": "NVIDIA",
         "score": 43.7,
         "url": "https://livebench.ai/"
       },
       {
-        "rank": 36,
+        "rank": 37,
         "name": "nemotron-super-vl-3.5-nvfp4",
         "company": "NVIDIA",
         "score": 39.3,
@@ -4021,20 +4028,20 @@
   },
   "refresh": {
     "conferences": {
-      "attempted_at": "2026-12-22T13:55:09Z",
+      "attempted_at": "2026-12-22T23:00:08Z",
       "status": "ok"
     },
     "artificial_analysis": {
-      "attempted_at": "2026-12-22T13:55:09Z",
+      "attempted_at": "2026-12-22T23:00:08Z",
       "status": "ok"
     },
     "arena": {
-      "attempted_at": "2026-12-22T13:55:09Z",
+      "attempted_at": "2026-12-22T23:00:08Z",
       "status": "error",
       "error": "Arena denied automated access (HTTP 403); previous snapshot retained"
     },
     "livebench": {
-      "attempted_at": "2026-12-22T13:55:09Z",
+      "attempted_at": "2026-12-22T23:00:08Z",
       "status": "ok"
     }
   }
