@@ -1,7 +1,7 @@
 {
-  "attempted_at": "2026-12-23T05:55:31Z",
+  "attempted_at": "2026-12-23T13:40:20Z",
   "conferences": {
-    "updated_at": "2026-12-23T05:55:31Z",
+    "updated_at": "2026-12-23T13:40:20Z",
     "items": [
       {
         "name": "NeurIPS",
@@ -62,14 +62,14 @@
       {
         "name": "ICCV",
         "group": "CV",
-        "next": null,
-        "last": {
-          "year": 2025,
-          "url": "https://iccv.thecvf.com/Conferences/2025",
-          "timezone": "UTC+0",
-          "abstract": "2025-03-04T09:59:59Z",
-          "paper": "2025-03-08T09:59:59Z"
+        "next": {
+          "year": 2027,
+          "url": "https://iccv.thecvf.com/Conferences/2027",
+          "timezone": "AoE",
+          "abstract": "2027-03-05T11:59:59Z",
+          "paper": "2027-03-12T11:59:59Z"
         },
+        "last": null,
         "source": "https://raw.githubusercontent.com/ccfddl/ccf-deadlines/main/conference/AI/iccv.yml",
         "latest_year": 2027
       },
@@ -132,7 +132,7 @@
     ]
   },
   "artificial_analysis": {
-    "updated_at": "2026-12-23T05:55:31Z",
+    "updated_at": "2026-12-23T13:40:20Z",
     "source_date": null,
     "url": "https://artificialanalysis.ai/leaderboards/models",
     "metric": "Intelligence Index",
@@ -3760,7 +3760,7 @@
     ]
   },
   "livebench": {
-    "updated_at": "2026-12-23T05:55:31Z",
+    "updated_at": "2026-12-23T13:40:20Z",
     "source_date": "2026-12-16",
     "url": "https://livebench.ai/",
     "metric": "Overall score (official category weights)",
@@ -4028,20 +4028,20 @@
   },
   "refresh": {
     "conferences": {
-      "attempted_at": "2026-12-23T05:55:31Z",
+      "attempted_at": "2026-12-23T13:40:20Z",
       "status": "ok"
     },
     "artificial_analysis": {
-      "attempted_at": "2026-12-23T05:55:31Z",
+      "attempted_at": "2026-12-23T13:40:20Z",
       "status": "ok"
     },
     "arena": {
-      "attempted_at": "2026-12-23T05:55:31Z",
+      "attempted_at": "2026-12-23T13:40:20Z",
       "status": "error",
       "error": "Arena denied automated access (HTTP 403); previous snapshot retained"
     },
     "livebench": {
-      "attempted_at": "2026-12-23T05:55:31Z",
+      "attempted_at": "2026-12-23T13:40:20Z",
       "status": "ok"
     }
   }
