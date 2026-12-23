@@ -1,7 +1,7 @@
 {
-  "attempted_at": "2026-12-22T23:00:08Z",
+  "attempted_at": "2026-12-23T05:55:31Z",
   "conferences": {
-    "updated_at": "2026-12-22T23:00:08Z",
+    "updated_at": "2026-12-23T05:55:31Z",
     "items": [
       {
         "name": "NeurIPS",
@@ -132,7 +132,7 @@
     ]
   },
   "artificial_analysis": {
-    "updated_at": "2026-12-22T23:00:08Z",
+    "updated_at": "2026-12-23T05:55:31Z",
     "source_date": null,
     "url": "https://artificialanalysis.ai/leaderboards/models",
     "metric": "Intelligence Index",
@@ -3760,7 +3760,7 @@
     ]
   },
   "livebench": {
-    "updated_at": "2026-12-22T23:00:08Z",
+    "updated_at": "2026-12-23T05:55:31Z",
     "source_date": "2026-12-16",
     "url": "https://livebench.ai/",
     "metric": "Overall score (official category weights)",
@@ -4028,20 +4028,20 @@
   },
   "refresh": {
     "conferences": {
-      "attempted_at": "2026-12-22T23:00:08Z",
+      "attempted_at": "2026-12-23T05:55:31Z",
       "status": "ok"
     },
     "artificial_analysis": {
-      "attempted_at": "2026-12-22T23:00:08Z",
+      "attempted_at": "2026-12-23T05:55:31Z",
       "status": "ok"
     },
     "arena": {
-      "attempted_at": "2026-12-22T23:00:08Z",
+      "attempted_at": "2026-12-23T05:55:31Z",
       "status": "error",
       "error": "Arena denied automated access (HTTP 403); previous snapshot retained"
     },
     "livebench": {
-      "attempted_at": "2026-12-22T23:00:08Z",
+      "attempted_at": "2026-12-23T05:55:31Z",
       "status": "ok"
     }
   }
