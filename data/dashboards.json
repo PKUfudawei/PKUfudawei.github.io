@@ -1,7 +1,7 @@
 {
-  "attempted_at": "2026-12-24T05:58:16Z",
+  "attempted_at": "2026-12-24T13:45:51Z",
   "conferences": {
-    "updated_at": "2026-12-24T05:58:16Z",
+    "updated_at": "2026-12-24T13:45:51Z",
     "items": [
       {
         "name": "NeurIPS",
@@ -118,21 +118,21 @@
       {
         "name": "NAACL",
         "group": "NLP",
-        "next": {
+        "next": null,
+        "last": {
           "year": 2027,
           "url": "https://2027.naacl.org/",
           "timezone": "UTC-12",
           "abstract": null,
           "paper": "2026-12-24T11:59:59Z"
         },
-        "last": null,
         "source": "https://raw.githubusercontent.com/ccfddl/ccf-deadlines/main/conference/AI/naacl.yml",
         "latest_year": 2027
       }
     ]
   },
   "artificial_analysis": {
-    "updated_at": "2026-12-24T05:58:16Z",
+    "updated_at": "2026-12-24T13:45:51Z",
     "source_date": null,
     "url": "https://artificialanalysis.ai/leaderboards/models",
     "metric": "Intelligence Index",
@@ -3767,7 +3767,7 @@
     ]
   },
   "livebench": {
-    "updated_at": "2026-12-24T05:58:16Z",
+    "updated_at": "2026-12-24T13:45:51Z",
     "source_date": "2026-12-16",
     "url": "https://livebench.ai/",
     "metric": "Overall score (official category weights)",
@@ -4035,20 +4035,20 @@
   },
   "refresh": {
     "conferences": {
-      "attempted_at": "2026-12-24T05:58:16Z",
+      "attempted_at": "2026-12-24T13:45:51Z",
       "status": "ok"
     },
     "artificial_analysis": {
-      "attempted_at": "2026-12-24T05:58:16Z",
+      "attempted_at": "2026-12-24T13:45:51Z",
       "status": "ok"
     },
     "arena": {
-      "attempted_at": "2026-12-24T05:58:16Z",
+      "attempted_at": "2026-12-24T13:45:51Z",
       "status": "error",
       "error": "Arena denied automated access (HTTP 403); previous snapshot retained"
     },
     "livebench": {
-      "attempted_at": "2026-12-24T05:58:16Z",
+      "attempted_at": "2026-12-24T13:45:51Z",
       "status": "ok"
     }
   }
