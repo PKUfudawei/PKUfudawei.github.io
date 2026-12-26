@@ -1,7 +1,7 @@
 {
-  "attempted_at": "2026-12-26T05:47:15Z",
+  "attempted_at": "2026-12-26T12:55:50Z",
   "conferences": {
-    "updated_at": "2026-12-26T05:47:15Z",
+    "updated_at": "2026-12-26T12:55:50Z",
     "items": [
       {
         "name": "NeurIPS",
@@ -104,16 +104,16 @@
       {
         "name": "EMNLP",
         "group": "NLP",
-        "next": null,
-        "last": {
-          "year": 2026,
-          "url": "https://2026.emnlp.org/",
+        "next": {
+          "year": 2027,
+          "url": "https://2027.emnlp.org/",
           "timezone": "UTC-12",
           "abstract": null,
-          "paper": "2026-08-03T11:59:59Z"
+          "paper": "2027-04-06T11:59:59Z"
         },
+        "last": null,
         "source": "https://raw.githubusercontent.com/ccfddl/ccf-deadlines/main/conference/AI/emnlp.yml",
-        "latest_year": 2026
+        "latest_year": 2027
       },
       {
         "name": "NAACL",
@@ -132,7 +132,7 @@
     ]
   },
   "artificial_analysis": {
-    "updated_at": "2026-12-26T05:47:15Z",
+    "updated_at": "2026-12-26T12:55:50Z",
     "source_date": null,
     "url": "https://artificialanalysis.ai/leaderboards/models",
     "metric": "Intelligence Index",
@@ -3774,7 +3774,7 @@
     ]
   },
   "livebench": {
-    "updated_at": "2026-12-26T05:47:15Z",
+    "updated_at": "2026-12-26T12:55:50Z",
     "source_date": "2026-12-16",
     "url": "https://livebench.ai/",
     "metric": "Overall score (official category weights)",
@@ -4042,20 +4042,20 @@
   },
   "refresh": {
     "conferences": {
-      "attempted_at": "2026-12-26T05:47:15Z",
+      "attempted_at": "2026-12-26T12:55:50Z",
       "status": "ok"
     },
     "artificial_analysis": {
-      "attempted_at": "2026-12-26T05:47:15Z",
+      "attempted_at": "2026-12-26T12:55:50Z",
       "status": "ok"
     },
     "arena": {
-      "attempted_at": "2026-12-26T05:47:15Z",
+      "attempted_at": "2026-12-26T12:55:50Z",
       "status": "error",
-      "error": "Arena denied automated access (HTTP 403); previous snapshot retained"
+      "error": "Arena text page did not contain a complete ranking"
     },
     "livebench": {
-      "attempted_at": "2026-12-26T05:47:15Z",
+      "attempted_at": "2026-12-26T12:55:50Z",
       "status": "ok"
     }
   }
