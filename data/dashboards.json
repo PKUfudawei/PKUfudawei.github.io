@@ -1,7 +1,7 @@
 {
-  "attempted_at": "2026-12-29T01:49:14Z",
+  "attempted_at": "2026-12-29T14:57:02Z",
   "conferences": {
-    "updated_at": "2026-12-28T16:46:22Z",
+    "updated_at": "2026-12-29T14:57:02Z",
     "items": [
       {
         "name": "NeurIPS",
@@ -132,7 +132,7 @@
     ]
   },
   "artificial_analysis": {
-    "updated_at": "2026-12-29T01:49:14Z",
+    "updated_at": "2026-12-29T14:57:02Z",
     "source_date": null,
     "url": "https://artificialanalysis.ai/leaderboards/models",
     "metric": "Intelligence Index",
@@ -3809,7 +3809,7 @@
     ]
   },
   "livebench": {
-    "updated_at": "2026-12-29T01:49:14Z",
+    "updated_at": "2026-12-29T14:57:02Z",
     "source_date": "2026-12-16",
     "url": "https://livebench.ai/",
     "metric": "Overall score (official category weights)",
@@ -4077,21 +4077,20 @@
   },
   "refresh": {
     "conferences": {
-      "attempted_at": "2026-12-29T01:49:14Z",
-      "status": "error",
-      "error": "HTTP Error 503: Backend.max_conn reached"
+      "attempted_at": "2026-12-29T14:57:02Z",
+      "status": "ok"
     },
     "artificial_analysis": {
-      "attempted_at": "2026-12-29T01:49:14Z",
+      "attempted_at": "2026-12-29T14:57:02Z",
       "status": "ok"
     },
     "arena": {
-      "attempted_at": "2026-12-29T01:49:14Z",
+      "attempted_at": "2026-12-29T14:57:02Z",
       "status": "error",
-      "error": "Arena text page did not contain a complete ranking"
+      "error": "HTTP Error 401: Unauthorized"
     },
     "livebench": {
-      "attempted_at": "2026-12-29T01:49:14Z",
+      "attempted_at": "2026-12-29T14:57:02Z",
       "status": "ok"
     }
   }
