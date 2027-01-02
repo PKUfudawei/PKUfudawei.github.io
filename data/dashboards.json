@@ -1,7 +1,7 @@
 {
-  "attempted_at": "2027-01-02T06:01:26Z",
+  "attempted_at": "2027-01-02T13:36:35Z",
   "conferences": {
-    "updated_at": "2027-01-02T06:01:26Z",
+    "updated_at": "2027-01-02T13:36:35Z",
     "items": [
       {
         "name": "NeurIPS",
@@ -132,7 +132,7 @@
     ]
   },
   "artificial_analysis": {
-    "updated_at": "2027-01-02T06:01:26Z",
+    "updated_at": "2027-01-02T13:36:35Z",
     "source_date": null,
     "url": "https://artificialanalysis.ai/leaderboards/models",
     "metric": "Intelligence Index",
@@ -3823,7 +3823,7 @@
     ]
   },
   "livebench": {
-    "updated_at": "2027-01-02T06:01:26Z",
+    "updated_at": "2027-01-02T13:36:35Z",
     "source_date": "2026-12-16",
     "url": "https://livebench.ai/",
     "metric": "Overall score (official category weights)",
@@ -4098,20 +4098,20 @@
   },
   "refresh": {
     "conferences": {
-      "attempted_at": "2027-01-02T06:01:26Z",
+      "attempted_at": "2027-01-02T13:36:35Z",
       "status": "ok"
     },
     "artificial_analysis": {
-      "attempted_at": "2027-01-02T06:01:26Z",
+      "attempted_at": "2027-01-02T13:36:35Z",
       "status": "ok"
     },
     "arena": {
-      "attempted_at": "2027-01-02T06:01:26Z",
+      "attempted_at": "2027-01-02T13:36:35Z",
       "status": "error",
-      "error": "HTTP Error 401: Unauthorized"
+      "error": "Arena text page did not contain a complete ranking"
     },
     "livebench": {
-      "attempted_at": "2027-01-02T06:01:26Z",
+      "attempted_at": "2027-01-02T13:36:35Z",
       "status": "ok"
     }
   }
